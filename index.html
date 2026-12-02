@@ -80,7 +80,8 @@ section,header,footer{position:relative;overflow:hidden;isolation:isolate}
 .dress .wrap{text-align:center;max-width:820px}
 .dress .big{font-size:clamp(36px,6.4vw,70px);font-weight:800;letter-spacing:.03em;line-height:1.05;margin:4px 0 22px}
 .dress p.lead{max-width:56ch;margin:0 auto;color:#f1dfc6}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:30px 0 40px}
+.dc{margin:26px 0 0;font-weight:600;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:12px 0 40px}
 .chips li{border:1px solid #e8cfa266;border-radius:999px;padding:9px 18px;font-size:15px;color:var(--gold)}
 .men{max-width:620px;margin:0 auto;border:1px solid var(--gold);border-radius:4px;padding:30px clamp(20px,4vw,40px);position:relative;background:#00000014}
 .men::before,.men::after{content:"✦";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--wine);padding:0 12px;color:var(--gold);font-size:18px}
@@ -186,14 +187,13 @@ footer small{display:block;margin-top:14px;letter-spacing:.12em;font-size:13px}
       <div class="tm">16:00</div>
       <div>
         <h3>სტუმრების მოსვლა იწყება</h3>
-        <p>16:00-ზე - აუცილებლად! დრო გვჭირდება, რომ ყველამ ავბრჭყვიალდეთ და განწყობაზე მოვიდეთ.</p>
+        <p>16:00-ზე - აუცილებლად!<br>დრო გვჭირდება, რომ ყველა ავბრჭყვიალდეთ და განწყობაზე მოვიდეთ.</p>
       </div>
     </div>
     <div class="slot">
       <div class="tm">17:00</div>
       <div>
-        <h3>მოდის გამრთობი და დიჯეი</h3>
-        <p>აქედან იწყება ნამდვილი დისკო.</p>
+        <h3>მოდის გამრთობი და DJ</h3>
         <span class="must">17:00-ის მერე მოსული სტუმრები გაძევებული იქნებიან ტყეში</span>
       </div>
     </div>
@@ -207,11 +207,12 @@ footer small{display:block;margin-top:14px;letter-spacing:.12em;font-size:13px}
   <div class="wrap">
     <p class="eyebrow">dress code</p>
     <h2 class="big glow" id="h-dress">ᲧᲕᲔᲚᲐᲛ ᲣᲜᲓᲐ ᲘᲑᲠᲭᲧᲕᲘᲐᲚᲝᲡ</h2>
-    <p class="lead">თემატიკა - დისკო. რაც უფრო მეტი ბრჭყვიალი, მით უკეთესი.</p>
+    <p class="lead">თემატიკა - დისკო.<br>რაც უფრო მეტი ბრჭყვიალი, მით უკეთესი.</p>
+    <p class="dc">Dresscode: სასურველია:</p>
     <ul class="chips"><li>გლიტერები</li><li>ბისერები</li><li>ოქროსფერი</li><li>ვერცხლისფერი</li></ul>
     <div class="men">
       <h3>მამაკაცების საყურადღებოდ</h3>
-      <p>მამაკაცებსაც უნდა ეცვათ დისკო ელემენტებით - ბრჭყვიალა პერანგი, ჰალსტუხი, პიჯაკი თუ სათვალე. გამონაკლისი არ არის.</p>
+      <p>მამაკაცებსაც სასურველია ეცვათ დისკო ელემენტებით - ბრჭყვიალა პერანგი, ჰალსტუხი, პიჯაკი თუ სათვალე.</p>
     </div>
   </div>
 </section>
@@ -257,7 +258,7 @@ footer small{display:block;margin-top:14px;letter-spacing:.12em;font-size:13px}
         <label class="opt"><input type="radio" name="status" value="yes"><span>მოვდივარ<small>ბრჭყვიალით, 16:00-ზე</small></span></label>
         <label class="opt"><input type="radio" name="status" value="no"><span>ვერ მოვდივარ<small>სამწუხაროდ</small></span></label>
       </fieldset>
-      <p class="rule">მოსაწვევი პერსონალურია: ერთი სახელი - ერთი სტუმარი. +1 და სტუმრების რაოდენობა არ მიიღება.</p>
+      <p class="rule">მოსაწვევი ყველამ შეავსეთ ინდივიდუალურად. +1 და სტუმრების რაოდენობა არ მიიღება.</p>
       <button class="btn send" id="send" type="submit">პასუხის გაგზავნა</button>
       <p class="err" id="err" role="alert"></p>
       <a class="btn btn-gold send" id="confirm" href="#" target="_blank" rel="noopener" hidden>პასუხის დადასტურება ↗</a>
@@ -395,10 +396,10 @@ footer small{display:block;margin-top:14px;letter-spacing:.12em;font-size:13px}
   const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
                   set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} } };
   function showDone(v) {
-    document.getElementById("doneT").textContent = v.status === "yes" ? "გელოდებით, " + v.name + "!" : "გვენატრები, " + v.name;
+    document.getElementById("doneT").textContent = v.status === "yes" ? "გელოდებით, " + v.name + "!" : "სამწუხაროა, " + v.name;
     document.getElementById("doneP").textContent = v.status === "yes"
-      ? "16:00-ზე, ბრჭყვიალით და კარგ ხასიათზე. 17:00-ის მერე - ტყე!"
-      : "მადლობა, რომ გვაცნობე. თუ გეგმები შეიცვლება, პასუხი შეგიძლია შეცვალო.";
+      ? "16:00-ზე, ბრჭყვიალით და კარგ ხასიათზე."
+      : "";
     f.hidden = true; done.hidden = false;
   }
   const prev = store.get();
